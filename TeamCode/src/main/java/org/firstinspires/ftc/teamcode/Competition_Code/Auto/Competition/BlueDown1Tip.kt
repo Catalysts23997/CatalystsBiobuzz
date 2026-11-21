@@ -20,7 +20,7 @@ import org.firstinspires.ftc.teamcode.Competition_Code.Utilities.Poses
 @Autonomous(name = "BlueDown1Tip", group = "Auto")
 class BlueDown1Tip: LinearOpMode() {
     override fun runOpMode() {
-        AutoGlobals.targetRobotPositon = AutoPoints.Start1Blue.pose
+        AutoGlobals.targetRobotPositon = AutoPoints.Start2Blue.pose
 
         val dash: FtcDashboard = FtcDashboard.getInstance()
         telemetry = dash.telemetry
@@ -73,11 +73,9 @@ class BlueDown1Tip: LinearOpMode() {
                     }
                 },
                 SequentialAction(
-                    AutoPoints.Launch1Blue.runToExact(),
                     robot.WaitAction(2000.0),
                     AutoPoints.Launch2Blue.runToExact(),
                     robot.WaitAction(500.0),
-                    AutoPoints.Transition1Blue.runToExact(),
                     AutoPoints.EndBlue.runToExact(),
                 )
             )

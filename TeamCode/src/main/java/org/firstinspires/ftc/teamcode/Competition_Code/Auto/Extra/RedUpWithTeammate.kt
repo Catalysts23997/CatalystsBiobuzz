@@ -26,7 +26,7 @@ class RedUpWithTeammate: LinearOpMode() {
         telemetry = dash.telemetry
 
         val localizer = Localizer(hardwareMap, AutoGlobals.targetRobotPositon)
-        val drive = Drivetrain(hardwareMap, AllianceColor.Blue)
+        val drive = Drivetrain(hardwareMap, AllianceColor.Red)
         val robot = Actions(hardwareMap, telemetry)
 
 
