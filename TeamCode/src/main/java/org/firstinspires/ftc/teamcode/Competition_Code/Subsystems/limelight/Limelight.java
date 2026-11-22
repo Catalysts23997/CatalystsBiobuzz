@@ -1,4 +1,6 @@
-package org.firstinspires.ftc.teamcode.Competition_Code.Subsystems;
+package org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.limelight;
+
+import androidx.annotation.Nullable;
 
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.LLResultTypes;
@@ -61,10 +63,10 @@ public class Limelight {
     public boolean isHiveRaised(AllianceColor allianceColor, CellPosition cellPosition) {
         // first, check current pipeline
         if (currentPipeline == Pipeline.RedApriltag || currentPipeline == Pipeline.BlueApriltag) {
-            LLResult result = limelight.getLatestResult();
+            LLResult result = this.getLatestResult();
 
             // ensure we can trust the values we receive
-            if (!result.isValid())
+            if (result == null)
                 return false;
 
             // what tags do we compare against? the
@@ -89,6 +91,50 @@ public class Limelight {
         }
     }
 
+    @Nullable
+    public BDResult getBallDetectorResults() {
+        // doesn't work without the BallDetector pipeline
+        if (currentPipeline == Pipeline.BallDetector)
+            return null;
+
+        // process the latest results into a BDResult
+        LLResult result = getLatestResult();
+        if (result == null)
+            return null;
+
+        return new BDResult(result);
+    }
+
+    public void setBallDetectorInputs(
+        @Nullable BallDetectorInput one,
+        @Nullable BallDetectorInput two
+    ) {
+        if (currentPipeline != Pipeline.BallDetector)
+            return;
+
+        double[] inputs = new double[8];
+
+        if (one != null) {
+            double[] inputOne = one.getRawValue();
+            System.arraycopy(inputOne, 0, inputs, 0, 4);
+        }
+
+        if (two != null) {
+            double[] inputTwo = two.getRawValue();
+            System.arraycopy(inputTwo, 0, inputs, 4, 4);
+        }
+
+        limelight.updatePythonInputs(inputs);
+    }
+
+    public void startDetecting(
+        @Nullable BallDetectorInput one,
+        @Nullable BallDetectorInput two
+    ) {
+        switchPipeline(Pipeline.BallDetector);
+        setBallDetectorInputs(one, two);
+    }
+
     private static List<Integer> getReferenceTags(AllianceColor allianceColor, CellPosition cellPosition) {
         List<Integer> referenceTags = null;
         switch (cellPosition) {
@@ -106,6 +152,20 @@ public class Limelight {
                 break;
         }
         return referenceTags;
+    }
+
+    /// Get the latest result from the Limelight. Internally,
+    /// it filters out bad results that aren't valid, or were
+    /// from an old pipeline
+    @Nullable
+    private LLResult getLatestResult() {
+        // thanks to
+        // https://irp.cdn-website.com/3a1d1852/files/uploaded/TRC_Limelight_Guide_BIOBUZZ.pdf
+
+        LLResult result = limelight.getLatestResult();
+        // ignore the frame or two that still come from the previous pipeline
+        if (result == null || !result.isValid() || result.getPipelineIndex() != currentPipeline.getIndex()) return null;
+        return result;
     }
 
     public enum Pipeline {
@@ -127,6 +187,27 @@ public class Limelight {
             }
 
             return -1;
+        }
+    }
+
+    public enum BallDetectorInput {
+        BlueBall,
+        RedBall,
+        YellowBall;
+
+        public double[] getRawValue() {
+            switch (this) {
+                case BlueBall:
+                    return new double[] { 0.0, 0.0, 0.0, 0.0 };
+                case RedBall:
+                    return new double[] { 0.0, 0.0, 0.0, 0.0 };
+                case YellowBall:
+                    return new double[] { 0.0, 0.0, 0.0, 0.0 };
+                default:
+                    // just return a default value to ensure
+                    // we don't break anything
+                    return new double[] { 0.0, 0.0, 0.0, 0.0 };
+            }
         }
     }
 }

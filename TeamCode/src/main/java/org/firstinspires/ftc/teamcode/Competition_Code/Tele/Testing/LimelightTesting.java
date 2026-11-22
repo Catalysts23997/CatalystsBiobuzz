@@ -4,7 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Competition_Code.AllianceColor;
-import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.Limelight;
+import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.limelight.Limelight;
 import org.firstinspires.ftc.teamcode.Competition_Code.CellPosition;
 
 @TeleOp(name = "LimelightTesting", group = "Linear OpMode")
