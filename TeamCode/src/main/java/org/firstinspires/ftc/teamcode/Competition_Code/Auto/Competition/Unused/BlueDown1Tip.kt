@@ -13,6 +13,7 @@ import org.firstinspires.ftc.teamcode.Competition_Code.AllianceColor
 import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoGlobals
 import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoPoints
 import org.firstinspires.ftc.teamcode.Competition_Code.Auto.RunToExactForever
+import org.firstinspires.ftc.teamcode.Competition_Code.Auto.refactoring_v2.AutoController
 import org.firstinspires.ftc.teamcode.Competition_Code.PinpointLocalizer.Localizer
 import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.Drivetrain
 import org.firstinspires.ftc.teamcode.Competition_Code.Utilities.Poses
@@ -20,66 +21,30 @@ import org.firstinspires.ftc.teamcode.Competition_Code.Utilities.Poses
 @Autonomous(name = "BlueDown1Tip", group = "Auto")
 class BlueDown1Tip: LinearOpMode() {
     override fun runOpMode() {
-        AutoGlobals.targetRobotPositon = AutoPoints.Start2Blue.pose
+        // create new auto controller
+        val controller = AutoController(
+            this,
+            AutoPoints.Start2Blue.pose,
+            AllianceColor.Blue
+        )
 
-        val dash: FtcDashboard = FtcDashboard.getInstance()
-        telemetry = dash.telemetry
-
-        val localizer = Localizer(hardwareMap, AutoGlobals.targetRobotPositon)
-        val drive = Drivetrain(hardwareMap, AllianceColor.Blue)
-        val robot = NewActions(hardwareMap, telemetry)
-
-
-        robot.update()
-
+        // wait for the controller
         waitForStart()
 
-        AutoGlobals.AutonomousRan = true
+        // tell the controller we are starting autonomous
+        controller.startAutonomous()
 
+        // actually run our auto
         runBlocking(
             ParallelAction(
-                object : Action {
-                    override fun run(p: TelemetryPacket): Boolean {
-                        if (isStopRequested) {
-                            stop()
-                        }
-
-
-
-                        localizer.update()
-                        RunToExactForever(AutoGlobals.targetRobotPositon)
-                        AutoGlobals.locationOfRobot = Poses(
-                            Localizer.pose.x,
-                            Localizer.pose.y,
-                            Localizer.pose.heading
-                        )
-
-
-                        telemetry.addData(
-                            "Target Position",
-                            AutoGlobals.targetRobotPositon.toString()
-                        )
-                        telemetry.addData("Current Pose", Localizer.pose.toString())
-                        telemetry.addData(
-                            "Location of robot being transferred",
-                            AutoGlobals.locationOfRobot.toString()
-                        )
-                        telemetry.addData("Drive speed", AutoGlobals.driveSpeed)
-
-                        telemetry.update()
-                        robot.update()
-
-                        return true // keep looping
-                    }
-                },
+                controller.genericDriveAction(),
                 SequentialAction(
-                    robot.WaitAction(2000.0),
+                    controller.actions.WaitAction(2000.0),
                     AutoPoints.Launch2Blue.runToExact(),
-                    robot.WaitAction(500.0),
+                    controller.actions.WaitAction(500.0),
                     AutoPoints.EndBlue.runToExact(),
                 )
             )
         )
-
     }
 }
