@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Competition_Code.Auto.Competition
+package org.firstinspires.ftc.teamcode.Competition_Code.Auto.Competition.Unused
 
 import com.acmerobotics.dashboard.FtcDashboard
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket
@@ -16,13 +16,12 @@ import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoPoints
 import org.firstinspires.ftc.teamcode.Competition_Code.Auto.RunToExactForever
 import org.firstinspires.ftc.teamcode.Competition_Code.PinpointLocalizer.Localizer
 import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.Drivetrain
-import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.Servo
 import org.firstinspires.ftc.teamcode.Competition_Code.Utilities.Poses
 
-@Autonomous(name = "Red2Tip", group = "Auto")
-class Red2Tip: LinearOpMode() {
+@Autonomous(name = "RedDown1Tip", group = "Auto")
+class RedDown1Tip: LinearOpMode() {
     override fun runOpMode() {
-        AutoGlobals.targetRobotPositon = AutoPoints.Start1Red.pose
+        AutoGlobals.targetRobotPositon = AutoPoints.Start2Blue.pose
 
         val dash: FtcDashboard = FtcDashboard.getInstance()
         telemetry = dash.telemetry
@@ -31,11 +30,12 @@ class Red2Tip: LinearOpMode() {
         val drive = Drivetrain(hardwareMap, AllianceColor.Red)
         val robot = Actions(hardwareMap, telemetry)
 
-        robot.holder.state = Servo.State.STOP1
+
         robot.update()
 
         waitForStart()
 
+        AutoGlobals.FarAuto = true
         AutoGlobals.AutonomousRan = true
 
         runBlocking(
@@ -51,9 +51,9 @@ class Red2Tip: LinearOpMode() {
                         localizer.update()
                         RunToExactForever(AutoGlobals.targetRobotPositon)
                         AutoGlobals.locationOfRobot = Poses(
-                            Localizer.Companion.pose.x,
-                            Localizer.Companion.pose.y,
-                            Localizer.Companion.pose.heading
+                            Localizer.pose.x,
+                            Localizer.pose.y,
+                            Localizer.pose.heading
                         )
 
 
@@ -61,7 +61,7 @@ class Red2Tip: LinearOpMode() {
                             "Target Position",
                             AutoGlobals.targetRobotPositon.toString()
                         )
-                        telemetry.addData("Current Pose", Localizer.Companion.pose.toString())
+                        telemetry.addData("Current Pose", Localizer.pose.toString())
                         telemetry.addData(
                             "Location of robot being transferred",
                             AutoGlobals.locationOfRobot.toString()
@@ -76,16 +76,10 @@ class Red2Tip: LinearOpMode() {
                 },
                 SequentialAction(
                     robot.StartShooter,
-                    AutoPoints.Launch1Red.runToExact(),
+                    robot.WaitAction(15000.0),
+                    AutoPoints.Launch2Red.runToExact(),
                     robot.Shoot(),
-                    AutoPoints.GardenStartRed.runToExact(),
-                    robot.StartIntake,
-                    AutoPoints.GardenEndRed.runToExact(),
-                    robot.WaitAction(1000.0),
-                    AutoPoints.Launch1Red.runToExact(),
-                    robot.Shoot(),
-                    AutoPoints.MidRed.runToExact(),
-                    AutoPoints.EndRed.runToExact(),
+                    AutoPoints.End2Red.runToExact(),
                 )
             )
         )

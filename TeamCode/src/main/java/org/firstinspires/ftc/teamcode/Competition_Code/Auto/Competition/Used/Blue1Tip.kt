@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Competition_Code.Auto.Competition
+package org.firstinspires.ftc.teamcode.Competition_Code.Auto.Competition.Used
 
 import com.acmerobotics.dashboard.FtcDashboard
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket
@@ -8,7 +8,6 @@ import com.acmerobotics.roadrunner.SequentialAction
 import com.acmerobotics.roadrunner.ftc.runBlocking
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
-import org.firstinspires.ftc.teamcode.Competition_Code.Actions.Actions
 import org.firstinspires.ftc.teamcode.Competition_Code.Actions.NewActions
 import org.firstinspires.ftc.teamcode.Competition_Code.AllianceColor
 import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoGlobals
@@ -18,24 +17,23 @@ import org.firstinspires.ftc.teamcode.Competition_Code.PinpointLocalizer.Localiz
 import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.Drivetrain
 import org.firstinspires.ftc.teamcode.Competition_Code.Utilities.Poses
 
-@Autonomous(name = "RedDown1Tip", group = "Auto")
-class RedDown1Tip: LinearOpMode() {
+@Autonomous(name = "Blue1Tip", group = "Auto")
+class Blue1Tip: LinearOpMode() {
     override fun runOpMode() {
-        AutoGlobals.targetRobotPositon = AutoPoints.Start2Blue.pose
+        AutoGlobals.targetRobotPositon = AutoPoints.Start1Blue.pose
 
         val dash: FtcDashboard = FtcDashboard.getInstance()
         telemetry = dash.telemetry
 
         val localizer = Localizer(hardwareMap, AutoGlobals.targetRobotPositon)
-        val drive = Drivetrain(hardwareMap, AllianceColor.Red)
-        val robot = Actions(hardwareMap, telemetry)
+        val drive = Drivetrain(hardwareMap, AllianceColor.Blue)
+        val robot = NewActions(hardwareMap, telemetry)
 
 
         robot.update()
 
         waitForStart()
 
-        AutoGlobals.FarAuto = true
         AutoGlobals.AutonomousRan = true
 
         runBlocking(
@@ -75,11 +73,10 @@ class RedDown1Tip: LinearOpMode() {
                     }
                 },
                 SequentialAction(
-                    robot.StartShooter,
-                    robot.WaitAction(15000.0),
-                    AutoPoints.Launch2Red.runToExact(),
-                    robot.Shoot(),
-                    AutoPoints.End2Red.runToExact(),
+                    AutoPoints.Launch1Blue.runToExact(),
+                    robot.WaitAction(500.0),
+                    AutoPoints.MidBlue.runToExact(),
+                    AutoPoints.EndBlue.runToExact(),
                 )
             )
         )

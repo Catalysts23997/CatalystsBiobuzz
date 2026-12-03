@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Competition_Code.Auto.Competition
+package org.firstinspires.ftc.teamcode.Competition_Code.Auto.Competition.Unused
 
 import com.acmerobotics.dashboard.FtcDashboard
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket
@@ -8,7 +8,6 @@ import com.acmerobotics.roadrunner.SequentialAction
 import com.acmerobotics.roadrunner.ftc.runBlocking
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
-import org.firstinspires.ftc.teamcode.Competition_Code.Actions.Actions
 import org.firstinspires.ftc.teamcode.Competition_Code.Actions.NewActions
 import org.firstinspires.ftc.teamcode.Competition_Code.AllianceColor
 import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoGlobals
@@ -16,11 +15,10 @@ import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoPoints
 import org.firstinspires.ftc.teamcode.Competition_Code.Auto.RunToExactForever
 import org.firstinspires.ftc.teamcode.Competition_Code.PinpointLocalizer.Localizer
 import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.Drivetrain
-import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.Servo
 import org.firstinspires.ftc.teamcode.Competition_Code.Utilities.Poses
 
-@Autonomous(name = "Red1Tip", group = "Auto")
-class Red1Tip: LinearOpMode() {
+@Autonomous(name = "Red2Tip", group = "Auto")
+class Red2Tip: LinearOpMode() {
     override fun runOpMode() {
         AutoGlobals.targetRobotPositon = AutoPoints.Start1Red.pose
 
@@ -31,7 +29,7 @@ class Red1Tip: LinearOpMode() {
         val drive = Drivetrain(hardwareMap, AllianceColor.Red)
         val robot = Actions(hardwareMap, telemetry)
 
-
+        robot.holder.state = Servo.State.STOP1
         robot.update()
 
         waitForStart()
@@ -76,6 +74,12 @@ class Red1Tip: LinearOpMode() {
                 },
                 SequentialAction(
                     robot.StartShooter,
+                    AutoPoints.Launch1Red.runToExact(),
+                    robot.Shoot(),
+                    AutoPoints.GardenStartRed.runToExact(),
+                    robot.StartIntake,
+                    AutoPoints.GardenEndRed.runToExact(),
+                    robot.WaitAction(1000.0),
                     AutoPoints.Launch1Red.runToExact(),
                     robot.Shoot(),
                     AutoPoints.MidRed.runToExact(),

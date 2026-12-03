@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Competition_Code.Auto.Competition
+package org.firstinspires.ftc.teamcode.Competition_Code.Auto.Competition.Unused
 
 import com.acmerobotics.dashboard.FtcDashboard
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket
@@ -17,19 +17,19 @@ import org.firstinspires.ftc.teamcode.Competition_Code.PinpointLocalizer.Localiz
 import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.Drivetrain
 import org.firstinspires.ftc.teamcode.Competition_Code.Utilities.Poses
 
-@Autonomous(name = "BlueDown1Tip", group = "Auto")
-class BlueDown1Tip: LinearOpMode() {
+@Autonomous(name = "Blue2Tip", group = "Auto")
+class Blue2Tip: LinearOpMode() {
     override fun runOpMode() {
-        AutoGlobals.targetRobotPositon = AutoPoints.Start2Blue.pose
+        AutoGlobals.targetRobotPositon = AutoPoints.Start1Blue.pose
 
         val dash: FtcDashboard = FtcDashboard.getInstance()
         telemetry = dash.telemetry
 
         val localizer = Localizer(hardwareMap, AutoGlobals.targetRobotPositon)
         val drive = Drivetrain(hardwareMap, AllianceColor.Blue)
-        val robot = NewActions(hardwareMap, telemetry)
+        val robot = Actions(hardwareMap, telemetry)
 
-
+        robot.holder.state = Servo.State.STOP1
         robot.update()
 
         waitForStart()
@@ -73,9 +73,16 @@ class BlueDown1Tip: LinearOpMode() {
                     }
                 },
                 SequentialAction(
-                    robot.WaitAction(2000.0),
-                    AutoPoints.Launch2Blue.runToExact(),
-                    robot.WaitAction(500.0),
+                    robot.StartShooter,
+                    AutoPoints.Launch1Blue.runToExact(),
+                    robot.Shoot(),
+                    AutoPoints.GardenStartBlue.runToExact(),
+                    robot.StartIntake,
+                    AutoPoints.GardenEndBlue.runToExact(),
+                    robot.WaitAction(1000.0),
+                    AutoPoints.Launch1Blue.runToExact(),
+                    robot.Shoot(),
+                    AutoPoints.MidBlue.runToExact(),
                     AutoPoints.EndBlue.runToExact(),
                 )
             )

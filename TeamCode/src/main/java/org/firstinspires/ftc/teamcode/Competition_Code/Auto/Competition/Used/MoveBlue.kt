@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Competition_Code.Auto.Competition
+package org.firstinspires.ftc.teamcode.Competition_Code.Auto.Competition.Used
 
 import com.acmerobotics.dashboard.FtcDashboard
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket
@@ -8,7 +8,6 @@ import com.acmerobotics.roadrunner.SequentialAction
 import com.acmerobotics.roadrunner.ftc.runBlocking
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
-import org.firstinspires.ftc.teamcode.Competition_Code.Actions.Actions
 import org.firstinspires.ftc.teamcode.Competition_Code.Actions.NewActions
 import org.firstinspires.ftc.teamcode.Competition_Code.AllianceColor
 import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoGlobals
@@ -16,19 +15,18 @@ import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoPoints
 import org.firstinspires.ftc.teamcode.Competition_Code.Auto.RunToExactForever
 import org.firstinspires.ftc.teamcode.Competition_Code.PinpointLocalizer.Localizer
 import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.Drivetrain
-import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.Servo
 import org.firstinspires.ftc.teamcode.Competition_Code.Utilities.Poses
 
-@Autonomous(name = "MoveRed", group = "Auto")
-class MoveRed: LinearOpMode() {
+@Autonomous(name = "MoveBlue", group = "Auto")
+class MoveBlue: LinearOpMode() {
     override fun runOpMode() {
-        AutoGlobals.targetRobotPositon = AutoPoints.Start3Red.pose
+        AutoGlobals.targetRobotPositon = AutoPoints.Start3Blue.pose
 
         val dash: FtcDashboard = FtcDashboard.getInstance()
         telemetry = dash.telemetry
 
         val localizer = Localizer(hardwareMap, AutoGlobals.targetRobotPositon)
-        val drive = Drivetrain(hardwareMap, AllianceColor.Red)
+        val drive = Drivetrain(hardwareMap, AllianceColor.Blue)
         val robot = NewActions(hardwareMap, telemetry)
 
 
@@ -37,8 +35,6 @@ class MoveRed: LinearOpMode() {
         waitForStart()
 
         AutoGlobals.AutonomousRan = true
-        AutoGlobals.FarAuto = true
-
 
         runBlocking(
             ParallelAction(
@@ -77,7 +73,7 @@ class MoveRed: LinearOpMode() {
                     }
                 },
                 SequentialAction(
-                    AutoPoints.End2Red.runToExact(),
+                    AutoPoints.EndBlue.runToExact(),
                 )
             )
         )

@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Competition_Code.Auto.Competition
+package org.firstinspires.ftc.teamcode.Competition_Code.Auto.Competition.Unused
 
 import com.acmerobotics.dashboard.FtcDashboard
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket
@@ -8,7 +8,6 @@ import com.acmerobotics.roadrunner.SequentialAction
 import com.acmerobotics.roadrunner.ftc.runBlocking
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
-import org.firstinspires.ftc.teamcode.Competition_Code.Actions.Actions
 import org.firstinspires.ftc.teamcode.Competition_Code.Actions.NewActions
 import org.firstinspires.ftc.teamcode.Competition_Code.AllianceColor
 import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoGlobals
@@ -16,22 +15,21 @@ import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoPoints
 import org.firstinspires.ftc.teamcode.Competition_Code.Auto.RunToExactForever
 import org.firstinspires.ftc.teamcode.Competition_Code.PinpointLocalizer.Localizer
 import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.Drivetrain
-import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.Servo
 import org.firstinspires.ftc.teamcode.Competition_Code.Utilities.Poses
 
-@Autonomous(name = "Blue2Tip", group = "Auto")
-class Blue2Tip: LinearOpMode() {
+@Autonomous(name = "BlueDown1Tip", group = "Auto")
+class BlueDown1Tip: LinearOpMode() {
     override fun runOpMode() {
-        AutoGlobals.targetRobotPositon = AutoPoints.Start1Blue.pose
+        AutoGlobals.targetRobotPositon = AutoPoints.Start2Blue.pose
 
         val dash: FtcDashboard = FtcDashboard.getInstance()
         telemetry = dash.telemetry
 
         val localizer = Localizer(hardwareMap, AutoGlobals.targetRobotPositon)
         val drive = Drivetrain(hardwareMap, AllianceColor.Blue)
-        val robot = Actions(hardwareMap, telemetry)
+        val robot = NewActions(hardwareMap, telemetry)
 
-        robot.holder.state = Servo.State.STOP1
+
         robot.update()
 
         waitForStart()
@@ -75,16 +73,9 @@ class Blue2Tip: LinearOpMode() {
                     }
                 },
                 SequentialAction(
-                    robot.StartShooter,
-                    AutoPoints.Launch1Blue.runToExact(),
-                    robot.Shoot(),
-                    AutoPoints.GardenStartBlue.runToExact(),
-                    robot.StartIntake,
-                    AutoPoints.GardenEndBlue.runToExact(),
-                    robot.WaitAction(1000.0),
-                    AutoPoints.Launch1Blue.runToExact(),
-                    robot.Shoot(),
-                    AutoPoints.MidBlue.runToExact(),
+                    robot.WaitAction(2000.0),
+                    AutoPoints.Launch2Blue.runToExact(),
+                    robot.WaitAction(500.0),
                     AutoPoints.EndBlue.runToExact(),
                 )
             )
