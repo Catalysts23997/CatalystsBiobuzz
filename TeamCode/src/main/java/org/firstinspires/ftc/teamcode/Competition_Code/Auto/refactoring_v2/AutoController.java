@@ -7,6 +7,7 @@ import com.acmerobotics.roadrunner.Action;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.teamcode.Competition_Code.Actions.Actions;
 import org.firstinspires.ftc.teamcode.Competition_Code.Actions.NewActions;
 import org.firstinspires.ftc.teamcode.Competition_Code.AllianceColor;
 import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoGlobals;
@@ -22,7 +23,7 @@ public class AutoController {
     // robot hardware
     private Localizer localizer;
     private Drivetrain drivetrain;
-    private NewActions actions;
+    public Actions actions;
 
     public AutoController(
         LinearOpMode autoClass,
@@ -53,7 +54,7 @@ public class AutoController {
         HardwareMap hardwareMap = autoClass.hardwareMap;
         this.localizer = new Localizer(hardwareMap, AutoGlobals.targetRobotPositon);
         this.drivetrain = new Drivetrain(hardwareMap, this.allianceColor);
-        this.actions = new NewActions(hardwareMap, autoClass.telemetry);
+        this.actions = new Actions(hardwareMap, autoClass.telemetry);
 
         actions.update();
     }

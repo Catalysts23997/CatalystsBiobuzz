@@ -37,6 +37,8 @@ class MoveRed: LinearOpMode() {
         waitForStart()
 
         AutoGlobals.AutonomousRan = true
+        AutoGlobals.FarAuto = true
+
 
         runBlocking(
             ParallelAction(
@@ -75,7 +77,7 @@ class MoveRed: LinearOpMode() {
                     }
                 },
                 SequentialAction(
-                    AutoPoints.EndRed.runToExact(),
+                    AutoPoints.End2Red.runToExact(),
                 )
             )
         )

@@ -57,8 +57,8 @@ class Drivetrain(hwMap: HardwareMap, alliance: AllianceColor) : SubSystems {
         rightBack.direction = DcMotorSimple.Direction.FORWARD
 
         offset = if (alliance == AllianceColor.Red){
-            Math.PI/2
-        } else -Math.PI/2
+            -Math.PI/2
+        } else Math.PI/2
 
         instance = this
     }

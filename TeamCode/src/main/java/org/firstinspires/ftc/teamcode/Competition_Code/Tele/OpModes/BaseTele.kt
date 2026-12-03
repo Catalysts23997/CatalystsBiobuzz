@@ -95,20 +95,20 @@ class BaseTele(opmode: LinearOpMode, color: AllianceColor) {
             }
         }
 
-//        if (AutoGlobals.locationOfRobot == Poses(0.0,0.0,0.0)) {
-//            TeleGlobals.currentPosition = if(AutoGlobals.FarAuto) {
-//                when (color) {
-//                    AllianceColor.Blue -> AutoPoints.Test1.pose
-//                    AllianceColor.Red -> AutoPoints.Test1.pose
-//                }
-//            }
-//            else {
-//               when (color) {
-//                    AllianceColor.Blue -> AutoPoints.Test1.pose
-//                    AllianceColor.Red -> AutoPoints.Test1.pose
-//                }
-//            }
-//        }
+        if (AutoGlobals.locationOfRobot == Poses(0.0,0.0,0.0)) {
+            TeleGlobals.currentPosition = if(AutoGlobals.FarAuto) {
+                when (color) {
+                    AllianceColor.Blue -> AutoPoints.End2Blue.pose
+                    AllianceColor.Red -> AutoPoints.End2Red.pose
+                }
+            }
+            else {
+               when (color) {
+                    AllianceColor.Blue -> AutoPoints.EndBlue.pose
+                    AllianceColor.Red -> AutoPoints.EndRed.pose
+                }
+            }
+        }
 
         telemetry.addData("Robot at position ",  TeleGlobals.currentPosition)
 
@@ -165,7 +165,7 @@ class BaseTele(opmode: LinearOpMode, color: AllianceColor) {
 
         robot.holder.state = Servo.State.STOP1
         telemetry.update()
-        rpmScaling = true
+        rpmScaling = false
 
     }
 
@@ -292,7 +292,7 @@ class BaseTele(opmode: LinearOpMode, color: AllianceColor) {
 
             driveOverride.update(drive)
         } else if (driveShouldRotate) {
-            val launchAngle = turnOffset + goalAngleAdjusted(Localizer.velocity.x, Localizer.velocity.y,
+            val launchAngle = Math.PI+turnOffset + goalAngleAdjusted(Localizer.velocity.x, Localizer.velocity.y,
                 Localizer.pose.x, Localizer.pose.y, allianceColor)
             driveOverride.rotate(
                 drive, launchAngle, gamepad1, allianceColor
@@ -314,7 +314,7 @@ class BaseTele(opmode: LinearOpMode, color: AllianceColor) {
                 launcherSpeedAdjusted(Localizer.velocity.x, Localizer.velocity.y, Localizer.pose.x,
                     Localizer.pose.y, allianceColor)
             else
-                2500.0
+                3950.0
         robot.update()
     }
     fun updateTelemetry(){

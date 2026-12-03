@@ -29,9 +29,9 @@ class Blue2Tip: LinearOpMode() {
 
         val localizer = Localizer(hardwareMap, AutoGlobals.targetRobotPositon)
         val drive = Drivetrain(hardwareMap, AllianceColor.Blue)
-        val robot = NewActions(hardwareMap, telemetry)
+        val robot = Actions(hardwareMap, telemetry)
 
-
+        robot.holder.state = Servo.State.STOP1
         robot.update()
 
         waitForStart()
@@ -75,18 +75,16 @@ class Blue2Tip: LinearOpMode() {
                     }
                 },
                 SequentialAction(
+                    robot.StartShooter,
                     AutoPoints.Launch1Blue.runToExact(),
-                    robot.WaitAction(500.0),
+                    robot.Shoot(),
+                    AutoPoints.GardenStartBlue.runToExact(),
+                    robot.StartIntake,
+                    AutoPoints.GardenEndBlue.runToExact(),
+                    robot.WaitAction(1000.0),
+                    AutoPoints.Launch1Blue.runToExact(),
+                    robot.Shoot(),
                     AutoPoints.MidBlue.runToExact(),
-                    AutoPoints.Flower1Blue.runToExact(),
-                    robot.WaitAction(500.0),
-                    AutoPoints.Transition1Blue.runToFast(),
-                    AutoPoints.Launch2Blue.runToExact(),
-                    robot.WaitAction(500.0),
-                    AutoPoints.Flower2Blue.runToExact(),
-                    robot.WaitAction(500.0),
-                    AutoPoints.Launch2Blue.runToExact(),
-                    robot.WaitAction(500.0),
                     AutoPoints.EndBlue.runToExact(),
                 )
             )

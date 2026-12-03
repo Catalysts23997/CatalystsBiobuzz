@@ -8,33 +8,36 @@ import org.firstinspires.ftc.teamcode.Competition_Code.Utilities.Poses;
 public enum AutoPoints {
 
     //testing
-    Start1Red(new Vector2d(-12.5, -64), Math.PI),
+    Start1Red(new Vector2d(-12.5, -64), 0.0),
     Start2Red(new Vector2d(-12.5, 64), Math.PI),
-    Start3Red(new Vector2d(-64, 0), Math.PI),
+    Start3Red(new Vector2d(-64, 0), 0.0),
 
-    Launch1Red(new Vector2d(-12.5,-55), Math.PI),
-    Flower1Red(new Vector2d(-58,-15), 3*Math.PI/2),
-    Transition1Red(new Vector2d(-45,40), 9*Math.PI/8),
-    Launch2Red(new Vector2d(-12.5,55.0), 0.0),
-    Flower2Red(new Vector2d(-15,58), 0.0),
-    GardenStartRed(new Vector2d(-40, -63), Math.PI),
-    GardenEndRed(new Vector2d(-63, -63), Math.PI),
-    EndRed(new Vector2d(-60 ,20), Math.PI),
-    MidRed(new Vector2d(-40,-40), 5*Math.PI/4),
+    Launch1Red(new Vector2d(-12.5,-55), 0.0),
+    Flower1Red(new Vector2d(-58,-15), Math.PI/2),
+    Transition1Red(new Vector2d(-45,40), Math.PI/8),
+    Launch2Red(new Vector2d(-12.5,55.0), Math.PI),
+    Flower2Red(new Vector2d(-15,58), Math.PI),
+    GardenStartRed(new Vector2d(-62, -50), 0.0),
+    GardenEndRed(new Vector2d(-63, -63), 0.0),
+    EndRed(new Vector2d(-56 ,20), 0.0),
+    End2Red(new Vector2d(-56 ,35), 0.0),
+
+    MidRed(new Vector2d(-30,-40), 0.0),
 
     Start1Blue(new Vector2d(12.5, 64), Math.PI),
     Start2Blue(new Vector2d(12.5, -64), Math.PI),
     Start3Blue(new Vector2d(64, 0), Math.PI),
 
-    Launch1Blue(new Vector2d(12.5,55), Math.PI),
+    Launch1Blue(new Vector2d(12.5,48), Math.PI),
     Flower1Blue(new Vector2d(58,15), 3*Math.PI/2),
     Transition1Blue(new Vector2d(45,-40), 9*Math.PI/8),
     Launch2Blue(new Vector2d(12.5,-55.0), 0.0),
     Flower2Blue(new Vector2d(15,-58), 0.0),
-    GardenStartBlue(new Vector2d(40, 63), Math.PI),
+    GardenStartBlue(new Vector2d(63, 50), Math.PI),
     GardenEndBlue(new Vector2d(63, 63), Math.PI),
-    EndBlue(new Vector2d(60,-20), Math.PI),
-    MidBlue(new Vector2d(40,-40), 5*Math.PI/4),
+    EndBlue(new Vector2d(56,-20), Math.PI),
+    End2Blue(new Vector2d(56,-45), Math.PI),
+    MidBlue(new Vector2d(30,40), Math.PI),
 
 
     Test1(new Vector2d(0.0,0.0), 0.0),

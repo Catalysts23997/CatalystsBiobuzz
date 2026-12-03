@@ -11,7 +11,6 @@ import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.Drivetrain
 import org.firstinspires.ftc.teamcode.Competition_Code.PinpointLocalizer.Localizer
 import org.firstinspires.ftc.teamcode.Competition_Code.Utilities.Poses
 
-@Disabled
 @TeleOp(name = "DrivingPractice", group = "Linear OpMode")
 class DriveTest : LinearOpMode(){
     override fun runOpMode() {

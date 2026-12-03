@@ -11,12 +11,12 @@ import org.firstinspires.ftc.teamcode.Competition_Code.PinpointLocalizer.Localiz
 import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.DrivetrainNoOdo
 import org.firstinspires.ftc.teamcode.Competition_Code.Utilities.Poses
 
-@Disabled
 @TeleOp(name = "DriveTestNoOdo", group = "Linear OpMode")
 class DriveTestNoOdo : LinearOpMode(){
     override fun runOpMode() {
         telemetry = MultipleTelemetry(telemetry, FtcDashboard.getInstance().telemetry)
 
+        var  localizer: Localizer = Localizer(hardwareMap, Poses(0.0, 0.0, 0.0));
         val drive = DrivetrainNoOdo(hardwareMap)
 
         waitForStart()
@@ -27,10 +27,12 @@ class DriveTestNoOdo : LinearOpMode(){
                 drive.imu.resetYaw()
             }
 
+            localizer.update()
             drive.update(arrayListOf(gamepad1.left_stick_x, -gamepad1.left_stick_y, gamepad1.right_stick_x))
 
             telemetry.addData("x", gamepad1.left_stick_x)
             telemetry.addData("y", gamepad1.left_stick_y)
+
 
             telemetry.addData("Heading", Localizer.pose.heading)
             telemetry.addData("X position", Localizer.pose.x)

@@ -15,10 +15,10 @@ SingleLauncherTestPID: LinearOpMode() {
 
     companion object{
 
-        @JvmField var p1 = 0.000
+        @JvmField var p1 = 0.001
         @JvmField var i1 = 0.0
         @JvmField var d1 = 0.000
-        @JvmField var f1 = 1.0/5200
+        @JvmField var f1 = 1.0/6200
 
 
         @JvmField var targetRpm = 0.0
@@ -29,7 +29,7 @@ SingleLauncherTestPID: LinearOpMode() {
 
         var leftParams: PIDParams
 
-        val launcher = SingleLauncher(hardwareMap, "")
+        val launcher = SingleLauncher(hardwareMap, "launcher")
 
         launcher.start()
 

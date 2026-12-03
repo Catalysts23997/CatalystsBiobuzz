@@ -46,6 +46,8 @@ public class Intake {
             case STOPPED:
                 stopIntake();
                 break;
+            case SLOW:
+                slowIntake();
         }
     }
 
@@ -55,11 +57,16 @@ public class Intake {
         intake.setPower(MOTOR_SPEED);
 
     }
+    private void slowIntake() {
+        intake.setDirection(DcMotorSimple.Direction.FORWARD);
+        intake.setPower(0.5);
+
+    }
 
     ///  Make motor spin in reverse
     private void doReverse() {
         intake.setDirection(DcMotorSimple.Direction.REVERSE);
-        intake.setPower(MOTOR_SPEED);
+        intake.setPower(0.4);
 
     }
 
@@ -79,6 +86,7 @@ public class Intake {
         INTAKING,
         /// Reverse the motors
         REVERSE,
+        SLOW,
         /// Make motors ball2
         STOPPED
     }

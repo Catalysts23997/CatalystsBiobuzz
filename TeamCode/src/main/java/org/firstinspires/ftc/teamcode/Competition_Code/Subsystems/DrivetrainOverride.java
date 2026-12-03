@@ -102,12 +102,12 @@ public class DrivetrainOverride {
         double lateral;
         double axial;
         if(allianceColor == AllianceColor.Blue){
-            lateral = gamepad.left_stick_x;
-            axial = gamepad.left_stick_y;
-        }
-        else {
             lateral = -gamepad.left_stick_x;
             axial = -gamepad.left_stick_y;
+        }
+        else {
+            lateral = gamepad.left_stick_x;
+            axial = gamepad.left_stick_y;
         }
 
         double turn = drive.getRpid().calculate(headingError);

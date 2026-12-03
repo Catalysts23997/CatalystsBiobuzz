@@ -29,7 +29,7 @@ class Red1Tip: LinearOpMode() {
 
         val localizer = Localizer(hardwareMap, AutoGlobals.targetRobotPositon)
         val drive = Drivetrain(hardwareMap, AllianceColor.Red)
-        val robot = NewActions(hardwareMap, telemetry)
+        val robot = Actions(hardwareMap, telemetry)
 
 
         robot.update()
@@ -75,8 +75,9 @@ class Red1Tip: LinearOpMode() {
                     }
                 },
                 SequentialAction(
+                    robot.StartShooter,
                     AutoPoints.Launch1Red.runToExact(),
-                    robot.WaitAction(500.0),
+                    robot.Shoot(),
                     AutoPoints.MidRed.runToExact(),
                     AutoPoints.EndRed.runToExact(),
                 )

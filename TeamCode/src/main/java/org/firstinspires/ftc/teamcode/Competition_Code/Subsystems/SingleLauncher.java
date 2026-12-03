@@ -25,18 +25,18 @@ public class SingleLauncher {
 
     static final double ticksPerRev = 28.0;
 
-    public static double maxRPM = 5200;
+    public static double maxRPM = 6200;
 
     public static double maxTPS = maxRPM/60.0 * ticksPerRev;
 
 
     Mode mode = Mode.POWER;
 
-    public double baseRPM = 2500;
+    public double baseRPM = 3930;
 
     ElapsedTime timer = new ElapsedTime();
 
-    PIDParams pidParams = new PIDParams(0.005,0,0.0,1.0/maxRPM);
+    PIDParams pidParams = new PIDParams(0.001,0,0.0,1.0/maxRPM);
     PIDControllerVelocity controller = new PIDControllerVelocity(pidParams);
 
     VoltageSensor voltageSensor;
@@ -45,15 +45,15 @@ public class SingleLauncher {
     ///
     /// # Only one instance should be active at a given time!
     public SingleLauncher(HardwareMap hardwareMap, String name) {
-        //launcher = hardwareMap.get(DcMotorEx.class, name);
-        //launcher.setDirection(DcMotorSimple.Direction.FORWARD);
+        launcher = hardwareMap.get(DcMotorEx.class, name);
+        launcher.setDirection(DcMotorSimple.Direction.FORWARD);
 
         timer.reset();
 
-        //launcher.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        launcher.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
 
-        //launcher.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        launcher.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
         voltageSensor = hardwareMap.voltageSensor.iterator().next();
 
@@ -113,7 +113,7 @@ public class SingleLauncher {
 
         power = Math.max(-1.0, Math.min(1.0, power));
 
-        //launcher.setPower(power);
+        launcher.setPower(power);
     }
 
 

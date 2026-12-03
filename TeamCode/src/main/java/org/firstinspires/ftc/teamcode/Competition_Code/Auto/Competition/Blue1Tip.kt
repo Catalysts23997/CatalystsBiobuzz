@@ -19,7 +19,7 @@ import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.Drivetrain
 import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.Servo
 import org.firstinspires.ftc.teamcode.Competition_Code.Utilities.Poses
 
-@Autonomous(name = "Blue1Tip", group = "Auto")
+@Autonomous(name = "Blue1Tips", group = "Auto")
 class Blue1Tip: LinearOpMode() {
     override fun runOpMode() {
         AutoGlobals.targetRobotPositon = AutoPoints.Start1Blue.pose
@@ -29,9 +29,10 @@ class Blue1Tip: LinearOpMode() {
 
         val localizer = Localizer(hardwareMap, AutoGlobals.targetRobotPositon)
         val drive = Drivetrain(hardwareMap, AllianceColor.Blue)
-        val robot = NewActions(hardwareMap, telemetry)
+        val robot = Actions(hardwareMap, telemetry)
 
 
+        robot.holder.state = Servo.State.STOP1
         robot.update()
 
         waitForStart()
@@ -75,8 +76,9 @@ class Blue1Tip: LinearOpMode() {
                     }
                 },
                 SequentialAction(
+                    robot.StartShooter,
                     AutoPoints.Launch1Blue.runToExact(),
-                    robot.WaitAction(500.0),
+                    robot.Shoot(),
                     AutoPoints.MidBlue.runToExact(),
                     AutoPoints.EndBlue.runToExact(),
                 )

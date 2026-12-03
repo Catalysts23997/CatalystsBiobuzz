@@ -73,14 +73,14 @@ public class Actions {
     }
 
     public Actions(HardwareMap hardwareMap, Telemetry telemetry) {
-        //intake = new Intake(hardwareMap);
-        //pulley = new Pulley(hardwareMap);
+        intake = new Intake(hardwareMap);
+//        pulley = new Pulley(hardwareMap);
 
-        //holder = new Servo(hardwareMap,"holder");
+        holder = new Servo(hardwareMap,"holder");
 
-        //launcher = new SingleLauncher(hardwareMap, "launcher");
+        launcher = new SingleLauncher(hardwareMap, "launcher");
 
-        //lights = new Lights(hardwareMap);
+//        lights = new Lights(hardwareMap);
 
         timer = new ElapsedTime();
 
@@ -175,7 +175,7 @@ public class Actions {
     //shooting stuff
     double speedUpTime = 1300;      // time for flywheel to reach speed
     double servoReleaseTime = 400;  // ms for servo release
-    double pulleyShootTime = 1400;  // ms for pulley to shoot 3 balls
+    double pulleyShootTime = 3000;  // ms for pulley to shoot 3 balls
 
     public Action StartShooter = new Action() {
 
@@ -216,7 +216,7 @@ public class Actions {
                 }
 
                 if(launcher.atTargetRPM(launcher.getGoalRPM(), toleranceRPM)){
-                    intake.state = State.INTAKING;
+                    intake.state = State.SLOW;
                 }
                 else {
                     intake.state = State.STOPPED;
@@ -321,8 +321,8 @@ public class Actions {
         return new SequentialAction(
                 StartShooter,
                 StopIntake,
-//                ReleaseBall,
-//                WaitAction(servoReleaseTime),
+                ReleaseBall,
+                WaitAction(servoReleaseTime),
                 WaitForLauncher(),
                 CycleShoot()
         );

@@ -38,8 +38,8 @@ class DrivetrainNoOdo(hwMap: HardwareMap) : SubSystems {
 
     val parameters = IMU.Parameters(
         RevHubOrientationOnRobot(
-            RevHubOrientationOnRobot.LogoFacingDirection.LEFT,
-            RevHubOrientationOnRobot.UsbFacingDirection.UP
+            RevHubOrientationOnRobot.LogoFacingDirection.RIGHT,
+            RevHubOrientationOnRobot.UsbFacingDirection.BACKWARD
         )
     )
 
@@ -97,9 +97,9 @@ class DrivetrainNoOdo(hwMap: HardwareMap) : SubSystems {
         Log.d("f", input.toString())
         val (axial, lateral, turn) = input
 
-        val h = imu.robotYawPitchRollAngles
-        val rotX = -axial * cos(h.yaw) - lateral * sin(h.yaw)
-        val rotY = -axial * sin(h.yaw) + lateral * cos(h.yaw)
+        val h =0.0
+        val rotX = -axial * cos(h) - lateral * sin(h)
+        val rotY = -axial * sin(h) + lateral * cos(h)
 
 
         leftFront.power = (rotY - rotX + turn)

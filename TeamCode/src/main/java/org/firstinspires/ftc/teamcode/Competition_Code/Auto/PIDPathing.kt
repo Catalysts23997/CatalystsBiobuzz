@@ -130,8 +130,8 @@ fun RunToExactForever(pose: Poses): Boolean {
         val axialError = pose.x - current.x
         val headingError = Angles.wrap(pose.heading - current.heading)
 
-        val lateral = drive.Ypid.calculate(latError)
-        val axial = drive.Xpid.calculate(axialError)
+        val lateral = drive.Ypid.calculate(-latError)
+        val axial = drive.Xpid.calculate(-axialError)
         val turn = drive.Rpid.calculate(headingError)
 
 

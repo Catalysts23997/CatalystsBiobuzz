@@ -33,7 +33,7 @@ class Localizer(hwmap: HardwareMap, var offset: Poses) {
         backwards is a negative number.
          */
         odo.setOffsets(
-            5.7 * 25.4, -6.6 * 25.4
+            -6.6 * 25.4, 5.7 * 25.4
         ) //these are tuned for 3110-0002-0001 Product Insight #1
 
         /*
@@ -59,7 +59,7 @@ class Localizer(hwmap: HardwareMap, var offset: Poses) {
         you move the robot to the left.
          */
         odo.setEncoderDirections(
-            GoBildaPinpointDriver.EncoderDirection.FORWARD,
+            GoBildaPinpointDriver.EncoderDirection.REVERSED,
             GoBildaPinpointDriver.EncoderDirection.REVERSED
         )
 
