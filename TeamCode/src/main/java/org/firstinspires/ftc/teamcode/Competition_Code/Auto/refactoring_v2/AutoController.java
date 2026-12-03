@@ -13,6 +13,7 @@ import org.firstinspires.ftc.teamcode.Competition_Code.AllianceColor;
 import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoGlobals;
 import org.firstinspires.ftc.teamcode.Competition_Code.PinpointLocalizer.Localizer;
 import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.Drivetrain;
+import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.Servo;
 import org.firstinspires.ftc.teamcode.Competition_Code.Utilities.Poses;
 
 public class AutoController {
@@ -56,6 +57,7 @@ public class AutoController {
         this.drivetrain = new Drivetrain(hardwareMap, this.allianceColor);
         this.actions = new Actions(hardwareMap, autoClass.telemetry);
 
+        actions.holder.state = Servo.State.STOP1;
         actions.update();
     }
 

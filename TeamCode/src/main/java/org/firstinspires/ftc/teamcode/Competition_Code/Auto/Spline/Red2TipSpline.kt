@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Competition_Code.Auto.Extra
+package org.firstinspires.ftc.teamcode.Competition_Code.Auto.Spline
 
 import com.acmerobotics.dashboard.FtcDashboard
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket
@@ -13,11 +13,9 @@ import org.firstinspires.ftc.teamcode.Competition_Code.AllianceColor
 import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoGlobals
 import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoSplines
 import org.firstinspires.ftc.teamcode.Competition_Code.Auto.FollowPath
-import org.firstinspires.ftc.teamcode.Competition_Code.Auto.Spline.PathFollower
 import org.firstinspires.ftc.teamcode.Competition_Code.PinpointLocalizer.Localizer
 import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.Drivetrain
 import org.firstinspires.ftc.teamcode.Competition_Code.Utilities.Poses
-
 
 @Autonomous(name = "Red2TipSpline", group = "Auto")
 class Red2TipSpline : LinearOpMode() {
@@ -44,40 +42,40 @@ class Red2TipSpline : LinearOpMode() {
             ParallelAction(
                 ParallelAction(
                     FollowPath(),
-                object : Action {
-                    override fun run(p: TelemetryPacket): Boolean {
-                        if (isStopRequested) {
-                            stop()
+                    object : Action {
+                        override fun run(p: TelemetryPacket): Boolean {
+                            if (isStopRequested) {
+                                stop()
+                            }
+
+                            localizer.update()
+
+                            AutoGlobals.locationOfRobot = Poses(
+                                Localizer.pose.x,
+                                Localizer.pose.y,
+                                Localizer.pose.heading
+                            )
+
+
+                            telemetry.addData(
+                                "Target Position",
+                                AutoGlobals.targetRobotPositon.toString()
+                            )
+                            telemetry.addData("Current Pose", Localizer.pose.toString())
+                            telemetry.addData(
+                                "Location of robot being transferred",
+                                AutoGlobals.locationOfRobot.toString()
+                            )
+                            telemetry.addData("Drive speed", AutoGlobals.driveSpeed)
+
+
+                            telemetry.update()
+
+                            robot.update()
+
+                            return true // keep looping
                         }
-
-                        localizer.update()
-
-                        AutoGlobals.locationOfRobot = Poses(
-                            Localizer.pose.x,
-                            Localizer.pose.y,
-                            Localizer.pose.heading
-                        )
-
-
-                        telemetry.addData(
-                            "Target Position",
-                            AutoGlobals.targetRobotPositon.toString()
-                        )
-                        telemetry.addData("Current Pose", Localizer.pose.toString())
-                        telemetry.addData(
-                            "Location of robot being transferred",
-                            AutoGlobals.locationOfRobot.toString()
-                        )
-                        telemetry.addData("Drive speed", AutoGlobals.driveSpeed)
-
-
-                        telemetry.update()
-
-                        robot.update()
-
-                        return true // keep looping
                     }
-                }
                 ),
                 SequentialAction(
                     AutoSplines.Launch1.followPath(),

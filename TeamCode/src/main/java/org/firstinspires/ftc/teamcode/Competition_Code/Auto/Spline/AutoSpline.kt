@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Competition_Code.Auto.Extra
+package org.firstinspires.ftc.teamcode.Competition_Code.Auto.Spline
 
 import com.acmerobotics.dashboard.FtcDashboard
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket
@@ -13,7 +13,6 @@ import org.firstinspires.ftc.teamcode.Competition_Code.AllianceColor
 import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoGlobals
 import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoSplines
 import org.firstinspires.ftc.teamcode.Competition_Code.Auto.FollowPath
-import org.firstinspires.ftc.teamcode.Competition_Code.Auto.Spline.PathFollower
 import org.firstinspires.ftc.teamcode.Competition_Code.PinpointLocalizer.Localizer
 import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.Drivetrain
 import org.firstinspires.ftc.teamcode.Competition_Code.Utilities.Poses
@@ -79,7 +78,7 @@ class AutoSpline : LinearOpMode() {
                     AutoSplines.Path1.followPath(),
 
 
-                )
+                    )
             )
         )
 
