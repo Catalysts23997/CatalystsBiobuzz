@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Competition_Code.Auto.refactoring_v2
+package org.firstinspires.ftc.teamcode.Competition_Code.Auto.Competition.Used
 
 import com.acmerobotics.roadrunner.ParallelAction
 import com.acmerobotics.roadrunner.SequentialAction
@@ -7,15 +7,16 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
 import org.firstinspires.ftc.teamcode.Competition_Code.AllianceColor
 import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoPoints
+import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoController
 
-@Autonomous(name = "MoveRed (Refactoring v2)", group = "Auto")
-class MoveRed: LinearOpMode() {
+@Autonomous(name = "BlueLimelight", group = "Auto")
+class BlueLimelight: LinearOpMode() {
     override fun runOpMode() {
         // create new auto controller
         val controller = AutoController(
             this,
-            AutoPoints.Start2Red.pose,
-            AllianceColor.Red
+            AutoPoints.Start1Blue.pose,
+            AllianceColor.Blue
         )
 
         // wait for the controller
@@ -29,7 +30,11 @@ class MoveRed: LinearOpMode() {
             ParallelAction(
                 controller.genericDriveAction(),
                 SequentialAction(
-                    AutoPoints.EndRed.runToExact(),
+                    /*controller.actions.StartShooter,
+                    AutoPoints.Launch1Blue.runToExact(),
+                    controller.actions.Shoot(),
+                    AutoPoints.MidBlue.runToExact(),
+                    AutoPoints.EndBlue.runToExact(),*/
                 )
             )
         )

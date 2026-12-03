@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Competition_Code.Auto.refactoring_v2;
+package org.firstinspires.ftc.teamcode.Competition_Code.Auto;
 
 import static org.firstinspires.ftc.teamcode.Competition_Code.Auto.PIDPathingKt.RunToExactForever;
 
@@ -8,9 +8,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.Competition_Code.Actions.Actions;
-import org.firstinspires.ftc.teamcode.Competition_Code.Actions.NewActions;
 import org.firstinspires.ftc.teamcode.Competition_Code.AllianceColor;
-import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoGlobals;
 import org.firstinspires.ftc.teamcode.Competition_Code.PinpointLocalizer.Localizer;
 import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.Servo;

@@ -1,5 +1,10 @@
 package org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.limelight;
 
+import static org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.limelight.CalibrationAssistant.BLUE_FILTER;
+import static org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.limelight.CalibrationAssistant.RED_FILTER;
+import static org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.limelight.CalibrationAssistant.UNKNOWN_FILTER;
+import static org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.limelight.CalibrationAssistant.YELLOW_FILTER;
+
 import androidx.annotation.Nullable;
 
 import com.qualcomm.hardware.limelightvision.LLResult;
@@ -198,15 +203,15 @@ public class Limelight {
         public double[] getRawValue() {
             switch (this) {
                 case BlueBall:
-                    return new double[] { 0.0, 0.0, 0.0, 0.0 };
+                    return BLUE_FILTER;
                 case RedBall:
-                    return new double[] { 0.0, 0.0, 0.0, 0.0 };
+                    return RED_FILTER;
                 case YellowBall:
-                    return new double[] { 0.0, 0.0, 0.0, 0.0 };
+                    return YELLOW_FILTER;
                 default:
                     // just return a default value to ensure
                     // we don't break anything
-                    return new double[] { 0.0, 0.0, 0.0, 0.0 };
+                    return UNKNOWN_FILTER;
             }
         }
     }

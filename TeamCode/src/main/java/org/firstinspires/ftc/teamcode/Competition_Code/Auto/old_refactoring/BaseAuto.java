@@ -1,20 +1,14 @@
-package org.firstinspires.ftc.teamcode.Competition_Code.Auto.refactoring;
-
-import static com.acmerobotics.roadrunner.ftc.Actions.runBlocking;
+package org.firstinspires.ftc.teamcode.Competition_Code.Auto.old_refactoring;
 
 import static org.firstinspires.ftc.teamcode.Competition_Code.Auto.PIDPathingKt.RunToExactForever;
 
-import androidx.annotation.NonNull;
-
 import com.acmerobotics.dashboard.FtcDashboard;
-import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.acmerobotics.roadrunner.Action;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Competition_Code.Actions.NewActions;
 import org.firstinspires.ftc.teamcode.Competition_Code.AllianceColor;
 import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoGlobals;
-import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoPoints;
 import org.firstinspires.ftc.teamcode.Competition_Code.PinpointLocalizer.Localizer;
 import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.Competition_Code.Utilities.Poses;

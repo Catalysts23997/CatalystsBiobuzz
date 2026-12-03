@@ -1,7 +1,6 @@
-package org.firstinspires.ftc.teamcode.Competition_Code.Auto.refactoring;
+package org.firstinspires.ftc.teamcode.Competition_Code.Auto.old_refactoring;
 
 import org.firstinspires.ftc.teamcode.Competition_Code.Actions.NewActions;
-import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoGlobals;
 import org.firstinspires.ftc.teamcode.Competition_Code.PinpointLocalizer.Localizer;
 import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.Drivetrain;
 
