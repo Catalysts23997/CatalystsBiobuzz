@@ -7,6 +7,11 @@ import org.firstinspires.ftc.teamcode.Competition_Code.Utilities.Poses;
 
 public enum AutoPoints {
 
+    // LimeLight
+    // TODO: put real values
+    LLWatchBlue(new Vector2d(12.5, 64), Math.PI),
+    LLWatchRed(new Vector2d(-12.5, -64), 0.0),
+
     //testing
     Start1Red(new Vector2d(-12.5, -64), 0.0),
     Start2Red(new Vector2d(-12.5, 64), Math.PI),
