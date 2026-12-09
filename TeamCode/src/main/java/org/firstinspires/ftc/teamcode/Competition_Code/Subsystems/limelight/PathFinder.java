@@ -30,7 +30,7 @@ public class PathFinder {
             double testX = currentX;
             double testY = currentY;
             Double[] distances = ballDetections.getDetections().stream()
-                    .map(detection -> PathFinder.distanceFrom(testX, testY, detection.getX(), detection.getY()))
+                    .map(detection -> PathFinder.distanceFrom(testX, testY, detection.getFieldX(), detection.getFieldY()))
                     .toArray(Double[]::new);
 
             // get closest detection
@@ -41,8 +41,8 @@ public class PathFinder {
 
             // now, for the next loop, use the detection's
             // position instead
-            currentX = detection.getX();
-            currentY = detection.getY();
+            currentX = detection.getFieldX();
+            currentY = detection.getFieldY();
         }
 
         return path;

@@ -12,9 +12,12 @@ import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Competition_Code.AllianceColor;
 import org.firstinspires.ftc.teamcode.Competition_Code.CellPosition;
+import org.firstinspires.ftc.teamcode.Competition_Code.Utilities.Poses;
 
+import java.util.Arrays;
 import java.util.List;
 
 public class Limelight {
@@ -97,17 +100,20 @@ public class Limelight {
     }
 
     @Nullable
-    public BDResult getBallDetectorResults() {
+    public BDResult getBallDetectorResults(Poses robot) {
         // doesn't work without the BallDetector pipeline
-        if (currentPipeline == Pipeline.BallDetector)
+        if (currentPipeline != Pipeline.BallDetector)
             return null;
 
         // process the latest results into a BDResult
-        LLResult result = getLatestResult();
-        if (result == null)
+        // we can't rely on LLResult being "valid"
+        // because we use custom code. just check to
+        // see if it is the right pipeline
+        LLResult result = limelight.getLatestResult();
+        if (result != null && result.getPipelineIndex() != currentPipeline.getIndex())
             return null;
 
-        return new BDResult(result);
+        return new BDResult(result, robot);
     }
 
     public void setBallDetectorInputs(
@@ -138,6 +144,11 @@ public class Limelight {
     ) {
         switchPipeline(Pipeline.BallDetector);
         setBallDetectorInputs(one, two);
+    }
+
+    /// Stop detecting and polling events
+    public void idle() {
+        limelight.stop();
     }
 
     private static List<Integer> getReferenceTags(AllianceColor allianceColor, CellPosition cellPosition) {
@@ -171,6 +182,12 @@ public class Limelight {
         // ignore the frame or two that still come from the previous pipeline
         if (result == null || !result.isValid() || result.getPipelineIndex() != currentPipeline.getIndex()) return null;
         return result;
+    }
+
+    public void printDebugInfo(Telemetry telemetry) {
+        telemetry.addData("Current Pipeline: ", currentPipeline);
+        telemetry.addData("Latest result okay? ", limelight.getLatestResult().isValid());
+        telemetry.addData("LLPython output: ", Arrays.toString(limelight.getLatestResult().getPythonOutput()));
     }
 
     public enum Pipeline {
