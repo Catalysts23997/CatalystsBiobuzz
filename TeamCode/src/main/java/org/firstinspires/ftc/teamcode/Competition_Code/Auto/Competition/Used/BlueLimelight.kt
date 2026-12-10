@@ -30,11 +30,25 @@ class BlueLimelight: LinearOpMode() {
             ParallelAction(
                 controller.genericDriveAction(),
                 SequentialAction(
-                    /*controller.actions.StartShooter,
+                    controller.actions.StartShooter,
                     AutoPoints.Launch1Blue.runToExact(),
                     controller.actions.Shoot(),
-                    AutoPoints.MidBlue.runToExact(),
-                    AutoPoints.EndBlue.runToExact(),*/
+                    AutoPoints.GardenStartBlue.runToExact(),
+                    controller.actions.StartIntake,
+                    AutoPoints.GardenEndBlue.runToExact(),
+                    controller.actions.WaitAction(1000.0),
+                    AutoPoints.Transition1Blue.runToFast(),
+                    AutoPoints.Launch2Blue.runToExact(),
+                    controller.actions.Shoot(),
+                    AutoPoints.Transition1Blue.runToFast(),
+                    AutoPoints.LLWatchBlue.runToExact(),
+                    //limelight stuff
+                    AutoPoints.MidBlue.runToFast(),
+                    AutoPoints.Transition1Blue.runToFast(),
+                    AutoPoints.Launch2Blue.runToExact(),
+                    controller.actions.Shoot(),
+                    AutoPoints.EndBlue.runToExact(),
+
                 )
             )
         )

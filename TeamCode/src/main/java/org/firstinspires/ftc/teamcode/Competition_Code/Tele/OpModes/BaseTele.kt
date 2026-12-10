@@ -230,10 +230,23 @@ class BaseTele(opmode: LinearOpMode, color: AllianceColor) {
 //            runningActions.add(robot.Reset())
 //        }
 
-//        //drivetrain override
-//        if (driveTo.pressed(gamepad1.y)) {
-//            driveOverride.beginOverriding(currentLaunchPoint.pose)
-//        }
+        //drivetrain override
+        if (driveTo.pressed(gamepad1.y)) {
+            if(allianceColor == AllianceColor.Red) {
+                if (Localizer.pose.y >= 0) {
+                    driveOverride.beginOverriding(AutoPoints.Launch2Red.pose)
+                } else {
+                    driveOverride.beginOverriding(AutoPoints.Launch1Red.pose)
+                }
+            }
+            else {
+                if (Localizer.pose.y <= 0) {
+                    driveOverride.beginOverriding(AutoPoints.Launch2Blue.pose)
+                } else {
+                    driveOverride.beginOverriding(AutoPoints.Launch1Blue.pose)
+                }
+            }
+        }
 
         //rotational overide
         if (rotateTo.pressed(gamepad1.right_stick_button)) {
