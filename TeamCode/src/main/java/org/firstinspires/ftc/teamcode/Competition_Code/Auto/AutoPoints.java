@@ -25,7 +25,7 @@ public enum AutoPoints {
     MidRed(new Vector2d(-30,-40), 0.0),
 
     Start1Blue(new Vector2d(12.5, 64), Math.PI),
-    Start2Blue(new Vector2d(12.5, -64), Math.PI),
+    Start2Blue(new Vector2d(12.5, -64), 0.0),
     Start3Blue(new Vector2d(64, 0), Math.PI),
 
     Launch1Blue(new Vector2d(12.5,48), Math.PI),
