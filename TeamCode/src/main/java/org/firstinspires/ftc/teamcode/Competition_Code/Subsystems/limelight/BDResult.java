@@ -32,7 +32,7 @@ public class BDResult {
 
                 // unpack the coordinates
                 int signDigit = (int) (raw / 10000000);
-                int forward = (int) (raw / 10000);
+                int forward = (int) ((raw / 10000) % 1000);
                 int lateral = (int) (raw % 10000);
 
                 if (forward == 999 && lateral == 999) {
@@ -73,20 +73,34 @@ public class BDResult {
             this.llForward = llForward;
             this.llLateral = llLateral;
 
-            // convert to field pos
+            // 1 - define some variables!
+            // robot position
+            double robotFieldX = robot.getX();
+            double robotFieldY = robot.getY();
 
-            // step 1 - account for mounting location
-            double rbForward = CalibrationAssistant.CAMERA_FORWARD_OFFSET - llForward;
-            double rbLateral = CalibrationAssistant.CAMERA_LATERAL_OFFSET + llLateral;
-
-            // step 2 - get robot's rotation
-            double heading = robot.getHeading() + (Math.PI / 2); // Test
+            // heading in radians (0 = +Y, positive = clockwise)
+            double heading = robot.getHeading();
             double cosH = Math.cos(heading);
             double sinH = Math.sin(heading);
 
-            // step 3 - apply rotation matrix and translate to global field coordinates
-            this.fieldX = robot.getX() + (rbForward * cosH + rbLateral * sinH);
-            this.fieldY = robot.getY() + (rbForward * sinH - rbLateral * cosH);
+            // 2 - account for limelight mounting offset in robot-local frame and its global field position
+            double camForwardOffset = CalibrationAssistant.CAMERA_FORWARD_OFFSET;
+            double camRightOffset = CalibrationAssistant.CAMERA_LATERAL_OFFSET; // + = robot right
+
+            double limelightFieldX = robotFieldX + (camForwardOffset * sinH + camRightOffset * cosH);
+            double limelightFieldY = robotFieldY + (camForwardOffset * cosH - camRightOffset * sinH);
+
+            // 3 - detection offset from the limelight rotated into global field coordinates
+            // camera looks opposite to robot forward (-llForward along robot forward axis)
+            double llLocalForward = -llForward;
+            double llLocalRight = -llLateral; // + = robot right
+
+            double dxFromLimelight = llLocalForward * sinH + llLocalRight * cosH;
+            double dyFromLimelight = llLocalForward * cosH - llLocalRight * sinH;
+
+            // 4 - final detection position in global field coordinates
+            this.fieldX = limelightFieldX + dxFromLimelight;
+            this.fieldY = limelightFieldY + dyFromLimelight;
         }
 
         public double getLimelightForward() {

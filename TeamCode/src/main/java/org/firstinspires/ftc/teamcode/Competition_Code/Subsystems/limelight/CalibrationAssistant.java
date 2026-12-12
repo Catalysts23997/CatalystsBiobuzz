@@ -12,10 +12,10 @@ public class CalibrationAssistant {
     /// How far the Limelight is from the center of the robot.
     /// Positive = forwards.
     /// Negative = backwards.
-    public static final double CAMERA_FORWARD_OFFSET = -5.55;
+    public static final double CAMERA_FORWARD_OFFSET = 0.00;
     /// How far the Limelight is from the center of the robot.
     /// Positive = right.
     /// Negative = left.
-    public static final double CAMERA_LATERAL_OFFSET = 0.0; // 3.5
+    public static final double CAMERA_LATERAL_OFFSET = 0.0;
 
 }

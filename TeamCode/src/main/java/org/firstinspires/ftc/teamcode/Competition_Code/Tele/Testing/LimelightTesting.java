@@ -28,7 +28,7 @@ public class LimelightTesting extends LinearOpMode {
                 AllianceColor.Red, CellPosition.Audience
             ));*/
 
-            BDResult result = limelight.getBallDetectorResults(new Poses(-8.8, 20, -0.6632251157578453));
+            BDResult result = limelight.getBallDetectorResults(new Poses(5, -17, -2.7227));
             if (result != null) {
                 // transform all detections to robot space
                 /*result.transformToWorld(
@@ -37,7 +37,7 @@ public class LimelightTesting extends LinearOpMode {
 
                 // print detections
                 for (BDResult.Detection detection: result.getDetections()) {
-                    telemetry.addLine("Detection: " + detection.toString());
+                    telemetry.addLine("Detection! " + detection.toString());
                 }
             } else {
                 telemetry.addLine("No results from Limelight.");
