@@ -24,6 +24,8 @@ public class Actions {
     public Servo holder;
 
     public Intake intake;
+    public Pulley intake2;
+
 
     public SingleLauncher launcher;
 
@@ -40,6 +42,7 @@ public class Actions {
         intake.update();
 
         holder.update();
+        intake2.update();
 
         //color control
 //        if(green){
@@ -77,6 +80,7 @@ public class Actions {
 //        pulley = new Pulley(hardwareMap);
 
         holder = new Servo(hardwareMap,"holder");
+        intake2 = new Pulley(hardwareMap);
 
         launcher = new SingleLauncher(hardwareMap, "launcher");
 
@@ -129,6 +133,8 @@ public class Actions {
         public boolean run(@NonNull TelemetryPacket telemetryPacket) {
             // reverse intake system
             intake.state = State.REVERSE;
+            intake2.state = Pulley.State.Reverse;
+
 
             // We return false because this only has to run once
             return false;
@@ -141,6 +147,8 @@ public class Actions {
         public boolean run(@NonNull TelemetryPacket telemetryPacket) {
             // Stop our intake system
             intake.state = State.STOPPED;
+            intake2.state = Pulley.State.Off;
+
 
             // We return false because this only has to run once
             return false;
@@ -217,14 +225,16 @@ public class Actions {
 
                 if(launcher.atTargetRPM(launcher.getGoalRPM(), toleranceRPM)){
                     intake.state = State.SLOW;
+                    intake2.state = Pulley.State.On;
                 }
                 else {
                     intake.state = State.STOPPED;
+                    intake2.state = Pulley.State.Off;
                 }
 
                 if(timer.milliseconds()>=pulleyShootTime+200){
                     intake.state = State.STOPPED;
-                    holder.state = Servo.State.STOP1;
+                    intake2.state = Pulley.State.Off;
                     return false;
                 }
                 return true;
@@ -281,7 +291,7 @@ public class Actions {
 //        };
 //    }
 
-    double toleranceRPM = 150;
+    double toleranceRPM = 100;
 
     public Action WaitForLauncher() {
         return new Action() {
@@ -321,8 +331,8 @@ public class Actions {
         return new SequentialAction(
                 StartShooter,
                 StopIntake,
-                ReleaseBall,
-                WaitAction(servoReleaseTime),
+//                ReleaseBall,
+//                WaitAction(servoReleaseTime),
                 WaitForLauncher(),
                 CycleShoot()
         );

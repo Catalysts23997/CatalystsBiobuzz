@@ -11,8 +11,9 @@ public class Pulley {
     public State state;
 
     public Pulley(HardwareMap hardwareMap){
-        //pulley = hardwareMap.get(DcMotor.class, "pulley");
-        //pulley.setDirection(DcMotorSimple.Direction.FORWARD);
+        pulley = hardwareMap.get(DcMotor.class, "intake2");
+        pulley.setDirection(DcMotorSimple.Direction.REVERSE);
+        pulley.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         state= State.Off;
     }
 

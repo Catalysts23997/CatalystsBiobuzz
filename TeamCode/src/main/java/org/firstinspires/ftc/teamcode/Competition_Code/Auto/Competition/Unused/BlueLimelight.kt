@@ -7,18 +7,18 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous
 import com.qualcomm.robotcore.eventloop.opmode.Disabled
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
 import org.firstinspires.ftc.teamcode.Competition_Code.AllianceColor
-import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoPoints
 import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoController
+import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoPoints
 
 @Disabled
-@Autonomous(name = "Red2Tip", group = "Auto")
-class Red2Tip: LinearOpMode() {
+@Autonomous(name = "BlueLimelight", group = "Auto")
+class BlueLimelight: LinearOpMode() {
     override fun runOpMode() {
         // create new auto controller
         val controller = AutoController(
             this,
-            AutoPoints.Start1Red.pose,
-            AllianceColor.Red
+            AutoPoints.Start1Blue.pose,
+            AllianceColor.Blue
         )
 
         // wait for the controller
@@ -33,18 +33,27 @@ class Red2Tip: LinearOpMode() {
                 controller.genericDriveAction(),
                 SequentialAction(
                     controller.actions.StartShooter,
-                    AutoPoints.Launch1Red.runToExact(),
+                    AutoPoints.Launch1Blue.runToExact(),
                     controller.actions.Shoot(),
-                    AutoPoints.GardenStartRed.runToExact(),
+                    AutoPoints.GardenStartBlue.runToExact(),
                     controller.actions.StartIntake,
-                    AutoPoints.GardenEndRed.runToExact(),
+                    AutoPoints.GardenEndBlue.runToExact(),
                     controller.actions.WaitAction(1000.0),
-                    AutoPoints.Launch1Red.runToExact(),
+                    AutoPoints.Transition1Blue.runToFast(),
+                    AutoPoints.Launch2Blue.runToExact(),
                     controller.actions.Shoot(),
-                    AutoPoints.MidRed.runToExact(),
-                    AutoPoints.EndRed.runToExact(),
-                )
+                    AutoPoints.Transition1Blue.runToFast(),
+                    AutoPoints.LLWatchBlue.runToExact(),
+                    //limelight stuff
+                    AutoPoints.MidBlue.runToFast(),
+                    AutoPoints.Transition1Blue.runToFast(),
+                    AutoPoints.Launch2Blue.runToExact(),
+                    controller.actions.Shoot(),
+                    AutoPoints.EndBlue.runToExact(),
+
+                    )
             )
         )
+
     }
 }

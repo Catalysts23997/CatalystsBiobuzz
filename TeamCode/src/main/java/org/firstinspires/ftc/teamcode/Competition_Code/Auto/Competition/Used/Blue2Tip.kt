@@ -4,19 +4,20 @@ import com.acmerobotics.roadrunner.ParallelAction
 import com.acmerobotics.roadrunner.SequentialAction
 import com.acmerobotics.roadrunner.ftc.runBlocking
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous
+import com.qualcomm.robotcore.eventloop.opmode.Disabled
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
 import org.firstinspires.ftc.teamcode.Competition_Code.AllianceColor
-import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoPoints
 import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoController
+import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoPoints
 
-@Autonomous(name = "RedLimelight", group = "Auto")
-class RedLimelight: LinearOpMode() {
+@Autonomous(name = "Blue2Tip", group = "Auto")
+class Blue2Tip: LinearOpMode() {
     override fun runOpMode() {
         // create new auto controller
         val controller = AutoController(
             this,
-            AutoPoints.Start1Red.pose,
-            AllianceColor.Red
+            AutoPoints.Start1Blue.pose,
+            AllianceColor.Blue
         )
 
         // wait for the controller
@@ -30,14 +31,19 @@ class RedLimelight: LinearOpMode() {
             ParallelAction(
                 controller.genericDriveAction(),
                 SequentialAction(
-                    /*controller.actions.StartShooter,
-                    AutoPoints.Launch1Red.runToExact(),
+                    controller.actions.StartShooter,
+                    AutoPoints.Launch1Blue.runToExact(),
                     controller.actions.Shoot(),
-                    AutoPoints.MidRed.runToExact(),
-                    AutoPoints.EndRed.runToExact(),*/
+                    AutoPoints.GardenStartBlue.runToExact(),
+                    controller.actions.StartIntake,
+                    AutoPoints.GardenEndBlue.runToExact(),
+                    controller.actions.WaitAction(1000.0),
+                    controller.actions.StopIntake,
+                    AutoPoints.Transition1Blue.runToFast(),
+                    AutoPoints.Launch2Blue.runToExact(),
+                    AutoPoints.EndBlue.runToExact(),
                 )
             )
         )
-
     }
 }

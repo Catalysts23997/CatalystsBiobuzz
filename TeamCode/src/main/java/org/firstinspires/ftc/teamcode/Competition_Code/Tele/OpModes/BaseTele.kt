@@ -327,7 +327,7 @@ class BaseTele(opmode: LinearOpMode, color: AllianceColor) {
                 launcherSpeedAdjusted(Localizer.velocity.x, Localizer.velocity.y, Localizer.pose.x,
                     Localizer.pose.y, allianceColor)
             else
-                3950.0
+                3850.0
         robot.update()
     }
     fun updateTelemetry(){

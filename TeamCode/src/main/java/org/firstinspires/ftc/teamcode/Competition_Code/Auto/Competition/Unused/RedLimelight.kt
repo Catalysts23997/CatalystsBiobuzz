@@ -7,18 +7,18 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous
 import com.qualcomm.robotcore.eventloop.opmode.Disabled
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
 import org.firstinspires.ftc.teamcode.Competition_Code.AllianceColor
-import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoPoints
 import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoController
+import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoPoints
 
 @Disabled
-@Autonomous(name = "Blue2Tip", group = "Auto")
-class Blue2Tip: LinearOpMode() {
+@Autonomous(name = "RedLimelight", group = "Auto")
+class RedLimelight: LinearOpMode() {
     override fun runOpMode() {
         // create new auto controller
         val controller = AutoController(
             this,
-            AutoPoints.Start1Blue.pose,
-            AllianceColor.Blue
+            AutoPoints.Start1Red.pose,
+            AllianceColor.Red
         )
 
         // wait for the controller
@@ -32,19 +32,14 @@ class Blue2Tip: LinearOpMode() {
             ParallelAction(
                 controller.genericDriveAction(),
                 SequentialAction(
-                    controller.actions.StartShooter,
-                    AutoPoints.Launch1Blue.runToExact(),
+                    /*controller.actions.StartShooter,
+                    AutoPoints.Launch1Red.runToExact(),
                     controller.actions.Shoot(),
-                    AutoPoints.GardenStartBlue.runToExact(),
-                    controller.actions.StartIntake,
-                    AutoPoints.GardenEndBlue.runToExact(),
-                    controller.actions.WaitAction(1000.0),
-                    AutoPoints.Launch1Blue.runToExact(),
-                    controller.actions.Shoot(),
-                    AutoPoints.MidBlue.runToExact(),
-                    AutoPoints.EndBlue.runToExact(),
+                    AutoPoints.MidRed.runToExact(),
+                    AutoPoints.EndRed.runToExact(),*/
                 )
             )
         )
+
     }
 }

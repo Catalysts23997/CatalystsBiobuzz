@@ -32,7 +32,7 @@ public class SingleLauncher {
 
     Mode mode = Mode.POWER;
 
-    public double baseRPM = 3930;
+    public double baseRPM = 3850;
 
     ElapsedTime timer = new ElapsedTime();
 
