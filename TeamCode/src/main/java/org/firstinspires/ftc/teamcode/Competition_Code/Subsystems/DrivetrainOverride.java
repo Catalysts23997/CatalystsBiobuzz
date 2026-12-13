@@ -48,8 +48,8 @@ public class DrivetrainOverride {
             target.getHeading() - current.getHeading()
         );
 
-        double lateral = drive.getYpid().calculate(latError);
-        double axial = drive.getXpid().calculate(axialError);
+        double lateral = drive.getYpid().calculate(-latError);
+        double axial = drive.getXpid().calculate(-axialError);
         double turn = drive.getRpid().calculate(headingError);
 
         double heading = -current.getHeading();

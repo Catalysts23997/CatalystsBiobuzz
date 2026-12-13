@@ -47,10 +47,10 @@ class Drivetrain(hwMap: HardwareMap, alliance: AllianceColor) : SubSystems {
     }
 
     init {
-        leftBack.zeroPowerBehavior = DcMotor.ZeroPowerBehavior.BRAKE
-        leftFront.zeroPowerBehavior = DcMotor.ZeroPowerBehavior.BRAKE
-        rightBack.zeroPowerBehavior = DcMotor.ZeroPowerBehavior.BRAKE
-        rightFront.zeroPowerBehavior = DcMotor.ZeroPowerBehavior.BRAKE
+        leftBack.zeroPowerBehavior = DcMotor.ZeroPowerBehavior.FLOAT
+        leftFront.zeroPowerBehavior = DcMotor.ZeroPowerBehavior.FLOAT
+        rightBack.zeroPowerBehavior = DcMotor.ZeroPowerBehavior.FLOAT
+        rightFront.zeroPowerBehavior = DcMotor.ZeroPowerBehavior.FLOAT
         leftBack.direction = DcMotorSimple.Direction.REVERSE
         leftFront.direction = DcMotorSimple.Direction.REVERSE
         rightFront.direction = DcMotorSimple.Direction.FORWARD
