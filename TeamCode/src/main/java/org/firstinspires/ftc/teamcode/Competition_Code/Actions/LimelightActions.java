@@ -166,43 +166,22 @@ public class LimelightActions {
     }
 
     public Action DefaultLimelightAuto(
-        AllianceColor allianceColor,
         AutoController controller,
         @Nullable Limelight.BallDetectorInput one,
         @Nullable Limelight.BallDetectorInput two,
-        int maxBallCount
+        int maxBallCount,
+        Poses shootPose
     ) {
-        AutoPoints watchPoint = AutoPoints.LLWatchBlue;
-        if (allianceColor == AllianceColor.Red)
-            watchPoint = AutoPoints.LLWatchRed;
-
-        // TODO: check if these are right
-        AutoPoints shootPoint = AutoPoints.Launch1Blue;
-        if (allianceColor == AllianceColor.Red)
-            shootPoint = AutoPoints.Launch1Red;
-
         return new SequentialAction(
-            // tell limelight to start detecting
-            ResetLLGlobals(),
-            StartDetecting(one, two),
-
-            // drive to watch point
-            watchPoint.runToExact(),
-
             // wait a bit to stabilize
             controller.actions.WaitAction(200),
 
             // capture all the ball it sees and path find
             GetDetectorResults(AutoGlobals.locationOfRobot),
-            RunPathFinder(maxBallCount, AutoGlobals.locationOfRobot, shootPoint.pose),
+            RunPathFinder(maxBallCount, AutoGlobals.locationOfRobot, shootPose),
 
             // run path
-            DriveToDetections(1.0, 5.0, AutoGlobals.locationOfRobot),
-
-            // drive to shoot position and shoot
-            controller.actions.StartShooter,
-            shootPoint.runToExact(),
-            controller.actions.Shoot()
+            DriveToDetections(1.0, 5.0, AutoGlobals.locationOfRobot)
         );
     }
 

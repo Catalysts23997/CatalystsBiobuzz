@@ -9,8 +9,8 @@ public enum AutoPoints {
 
     // LimeLight
     // TODO: put real values
-    LLWatchBlue(new Vector2d(12.5, 64), Math.PI),
-    LLWatchRed(new Vector2d(-12.5, -64), 0.0),
+    LLWatchBlue(new Vector2d(52.4, 17), 2.28),
+    LLWatchRed(new Vector2d(-52.4, -17), 0.8),
 
     //testing
     Start1Red(new Vector2d(-12.5, -64), 0.0),

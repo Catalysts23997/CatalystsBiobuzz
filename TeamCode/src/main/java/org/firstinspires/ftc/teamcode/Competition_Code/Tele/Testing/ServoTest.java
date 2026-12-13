@@ -22,7 +22,7 @@ public class ServoTest extends LinearOpMode {
     @Override
     public void runOpMode() {
 
-        List<Servo> servoList = Arrays.asList(hardwareMap.get(Servo.class, "holder"));
+        List<Servo> servoList = Arrays.asList(hardwareMap.get(Servo.class, "limeservo"));
 
         waitForStart();
         while (opModeIsActive()){

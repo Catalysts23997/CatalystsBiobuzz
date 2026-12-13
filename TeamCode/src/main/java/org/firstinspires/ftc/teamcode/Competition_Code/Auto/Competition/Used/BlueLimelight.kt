@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Competition_Code.Auto.Competition.Unused
+package org.firstinspires.ftc.teamcode.Competition_Code.Auto.Competition.Used
 
 import com.acmerobotics.roadrunner.ParallelAction
 import com.acmerobotics.roadrunner.SequentialAction
@@ -6,11 +6,12 @@ import com.acmerobotics.roadrunner.ftc.runBlocking
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous
 import com.qualcomm.robotcore.eventloop.opmode.Disabled
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
+import org.firstinspires.ftc.teamcode.Competition_Code.Actions.LimelightActions
 import org.firstinspires.ftc.teamcode.Competition_Code.AllianceColor
 import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoController
 import org.firstinspires.ftc.teamcode.Competition_Code.Auto.AutoPoints
+import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.limelight.Limelight
 
-@Disabled
 @Autonomous(name = "BlueLimelight", group = "Auto")
 class BlueLimelight: LinearOpMode() {
     override fun runOpMode() {
@@ -20,6 +21,10 @@ class BlueLimelight: LinearOpMode() {
             AutoPoints.Start1Blue.pose,
             AllianceColor.Blue
         )
+
+        val limelight = Limelight(this.hardwareMap)
+        limelight.idle()
+        val llActions = LimelightActions(limelight)
 
         // wait for the controller
         waitForStart()
@@ -32,6 +37,10 @@ class BlueLimelight: LinearOpMode() {
             ParallelAction(
                 controller.genericDriveAction(),
                 SequentialAction(
+                    // reset the Limelight
+                    llActions.Idle(),
+                    llActions.ResetLLGlobals(),
+
                     controller.actions.StartShooter,
                     AutoPoints.Launch1Blue.runToExact(),
                     controller.actions.Shoot(),
@@ -44,14 +53,24 @@ class BlueLimelight: LinearOpMode() {
                     controller.actions.Shoot(),
                     AutoPoints.Transition1Blue.runToFast(),
                     AutoPoints.LLWatchBlue.runToExact(),
-                    //limelight stuff
+
+                    // BEGIN LIMELIGHT
+                    llActions.DefaultLimelightAuto(
+                        controller,
+                        Limelight.BallDetectorInput.YellowBall, // not important
+                        null,
+                        4,
+                        AutoPoints.Launch2Blue.pose
+                    ),
+                    llActions.Idle(),
+                    // END LIMELIGHT
+
                     AutoPoints.MidBlue.runToFast(),
                     AutoPoints.Transition1Blue.runToFast(),
                     AutoPoints.Launch2Blue.runToExact(),
                     controller.actions.Shoot(),
                     AutoPoints.EndBlue.runToExact(),
-
-                    )
+                )
             )
         )
 

@@ -28,7 +28,7 @@ public class LimelightTesting extends LinearOpMode {
                 AllianceColor.Red, CellPosition.Audience
             ));*/
 
-            BDResult result = limelight.getBallDetectorResults(new Poses(5, -17, -2.7227));
+            BDResult result = limelight.getBallDetectorResults(new Poses(0, 0, -0.43));
             if (result != null) {
                 // transform all detections to robot space
                 /*result.transformToWorld(

@@ -11,6 +11,7 @@ import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Competition_Code.AllianceColor;
@@ -37,14 +38,16 @@ public class Limelight {
     );
 
     Limelight3A limelight;
+    Servo limeservo;
     Pipeline currentPipeline = Pipeline.None;
 
     public Limelight(HardwareMap hardwareMap) {
         // access limelight
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
+        limeservo = hardwareMap.get(Servo.class, "limeservo");
 
         // ensure we know what pipeline is active.
-        limelight.pipelineSwitch(0);
+        limelight.pipelineSwitch(currentPipeline.getIndex());
     }
 
     public void switchPipeline(Pipeline desiredPipeline) {
@@ -60,6 +63,7 @@ public class Limelight {
         // next, switch the pipeline
         int index = desiredPipeline.getIndex();
         limelight.pipelineSwitch(index);
+        limeservo.setPosition(desiredPipeline.getServoPos());
         currentPipeline = desiredPipeline;
 
         // finally, start polling data
@@ -148,6 +152,8 @@ public class Limelight {
 
     /// Stop detecting and polling events
     public void idle() {
+        currentPipeline = Pipeline.None;
+        limelight.pipelineSwitch(currentPipeline.getIndex());
         limelight.stop();
     }
 
@@ -199,7 +205,7 @@ public class Limelight {
         public int getIndex() {
             switch (this) {
                 case None:
-                    return -1; // not possible
+                    return 9; // not possible
                 case BallDetector:
                     return 0;
                 case RedApriltag:
@@ -209,6 +215,19 @@ public class Limelight {
             }
 
             return -1;
+        }
+
+        public float getServoPos() {
+            switch (this) {
+                case BallDetector:
+                    return 0.08f;
+                case RedApriltag:
+                    return 1;
+                case BlueApriltag:
+                    return 2;
+                default:
+                    return 0.8f;
+            }
         }
     }
 
