@@ -4,14 +4,16 @@ import androidx.annotation.NonNull;
 
 import com.qualcomm.hardware.limelightvision.LLResult;
 
+import org.firstinspires.ftc.teamcode.Competition_Code.AllianceColor;
 import org.firstinspires.ftc.teamcode.Competition_Code.Utilities.Poses;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class BDResult {
 
-    private final List<Detection> detections;
+    private List<Detection> detections;
 
     /// This function should only be used internally. Improper
     /// use can cause crashes or errors. This function requires
@@ -50,6 +52,27 @@ public class BDResult {
                 ));
             }
         }
+    }
+
+    public void filterForAlliance(AllianceColor allianceColor) {
+        this.detections = this.detections.stream()
+                .filter(detection -> {
+                    // discard invalid points
+                    if (!detection.isPositionValid()) {
+                        return false;
+                    }
+
+                    // filter by alliance
+                    switch (allianceColor) {
+                        case Blue:
+                            return detection.fieldX > 0;
+                        case Red:
+                            return detection.fieldX < 0;
+                        default:
+                            return true;
+                    }
+                })
+                .collect(Collectors.toList());
     }
 
     /*public void transformToWorld(Poses robot) {
@@ -101,6 +124,30 @@ public class BDResult {
             // 4 - final detection position in global field coordinates
             this.fieldX = limelightFieldX + dxFromLimelight;
             this.fieldY = limelightFieldY + dyFromLimelight;
+        }
+
+        public boolean isPositionValid() {
+            // first, if it is outside the field, it is not valid
+            boolean outsideField =
+                this.fieldX > 63 || this.fieldX < -63 ||
+                this.fieldY > 63 || this.fieldY < -63;
+
+            if (outsideField) {
+                return false;
+            }
+
+            // second, if it is too close to the hives, don't
+            // consider it valid
+            boolean insideHiveZone =
+                this.fieldX > -35 && this.fieldX < 35 &&
+                this.fieldY > -30 && this.fieldY < 30;
+
+            if (insideHiveZone) {
+                return false;
+            }
+
+            // if every other check passes, it is valid
+            return true;
         }
 
         public double getLimelightForward() {

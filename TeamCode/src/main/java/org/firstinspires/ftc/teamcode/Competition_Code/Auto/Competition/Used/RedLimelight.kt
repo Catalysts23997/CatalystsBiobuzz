@@ -22,9 +22,7 @@ class RedLimelight: LinearOpMode() {
             AllianceColor.Red
         )
 
-        val limelight = Limelight(this.hardwareMap)
-        limelight.idle()
-        val llActions = LimelightActions(limelight)
+        val llActions = LimelightActions(controller.limelight)
 
         // wait for the controller
         waitForStart()
@@ -60,7 +58,8 @@ class RedLimelight: LinearOpMode() {
                         Limelight.BallDetectorInput.YellowBall, // not important
                         null,
                         4,
-                        AutoPoints.Launch2Red.pose
+                        AutoPoints.Launch2Red.pose,
+                        AllianceColor.Red
                     ),
                     llActions.Idle(),
                     // END LIMELIGHT

@@ -12,6 +12,7 @@ import org.firstinspires.ftc.teamcode.Competition_Code.AllianceColor;
 import org.firstinspires.ftc.teamcode.Competition_Code.PinpointLocalizer.Localizer;
 import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.Servo;
+import org.firstinspires.ftc.teamcode.Competition_Code.Subsystems.limelight.Limelight;
 import org.firstinspires.ftc.teamcode.Competition_Code.Utilities.Poses;
 
 public class AutoController {
@@ -23,6 +24,7 @@ public class AutoController {
     private Localizer localizer;
     private Drivetrain drivetrain;
     public Actions actions;
+    public Limelight limelight;
 
     public AutoController(
         LinearOpMode autoClass,
@@ -54,6 +56,9 @@ public class AutoController {
         this.localizer = new Localizer(hardwareMap, AutoGlobals.targetRobotPositon);
         this.drivetrain = new Drivetrain(hardwareMap, this.allianceColor);
         this.actions = new Actions(hardwareMap, autoClass.telemetry);
+
+        this.limelight = new Limelight(hardwareMap);
+        limelight.idle(); // disable Limelight
 
         actions.holder.state = Servo.State.STOP1;
         actions.update();

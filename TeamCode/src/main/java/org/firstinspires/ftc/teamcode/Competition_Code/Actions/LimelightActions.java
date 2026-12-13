@@ -60,12 +60,15 @@ public class LimelightActions {
     }
 
     public Action GetDetectorResults(
-        @NonNull Poses robotPose
+        @NonNull Poses robotPose,
+        AllianceColor allianceColor
     ) {
         return new Action() {
             @Override
             public boolean run(@NonNull TelemetryPacket packet) {
                 LLGlobals.latestBDResult = limelight.getBallDetectorResults(robotPose);
+                if (LLGlobals.latestBDResult != null)
+                    LLGlobals.latestBDResult.filterForAlliance(allianceColor);
 
                 // only run once
                 return false;
@@ -82,7 +85,7 @@ public class LimelightActions {
             @Override
             public boolean run(@NonNull TelemetryPacket packet) {
                 if (LLGlobals.latestBDResult != null) {
-                    PathFinder.findPath(
+                    LLGlobals.pathFinderResult = PathFinder.findPath(
                         LLGlobals.latestBDResult,
                         maxCount,
                         robotPose,
@@ -170,14 +173,15 @@ public class LimelightActions {
         @Nullable Limelight.BallDetectorInput one,
         @Nullable Limelight.BallDetectorInput two,
         int maxBallCount,
-        Poses shootPose
+        Poses shootPose,
+        AllianceColor allianceColor
     ) {
         return new SequentialAction(
             // wait a bit to stabilize
             controller.actions.WaitAction(200),
 
             // capture all the ball it sees and path find
-            GetDetectorResults(AutoGlobals.locationOfRobot),
+            GetDetectorResults(AutoGlobals.locationOfRobot, allianceColor),
             RunPathFinder(maxBallCount, AutoGlobals.locationOfRobot, shootPose),
 
             // run path

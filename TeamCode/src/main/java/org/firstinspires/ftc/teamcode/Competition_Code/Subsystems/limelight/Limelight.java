@@ -152,8 +152,7 @@ public class Limelight {
 
     /// Stop detecting and polling events
     public void idle() {
-        currentPipeline = Pipeline.None;
-        limelight.pipelineSwitch(currentPipeline.getIndex());
+        switchPipeline(Pipeline.None);
         limelight.stop();
     }
 
